@@ -1,0 +1,1 @@
+ALTER TABLE public.agents ADD COLUMN parent_agent_id uuid REFERENCES public.agents(id) ON DELETE SET NULL DEFAULT NULL;

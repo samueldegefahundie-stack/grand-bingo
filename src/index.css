@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226 24% 10%;
+    --foreground: 42 32% 94%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    --primary: 354 72% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 43 92% 54%;
+    --secondary-foreground: 224 28% 9%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 170 64% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 85%;
+    --input: 40 15% 85%;
+    --ring: 43 92% 54%;
+
+    --radius: 0.75rem;
+
+    --bingo-b: 209 78% 47%;
+    --bingo-i: 354 72% 42%;
+    --bingo-n: 43 92% 54%;
+    --bingo-g: 170 64% 38%;
+    --bingo-o: 268 58% 50%;
+
+    --called: 42 100% 50%;
+    --called-foreground: 0 0% 0%;
+    --matched: 170 64% 38%;
+    --unmatched: 356 48% 20%;
+
+    --game-bg: 356 54% 15%;
+
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    --sidebar-background: 226 24% 9%;
+    --sidebar-foreground: 42 28% 88%;
+    --sidebar-primary: 354 72% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 356 40% 17%;
+    --sidebar-accent-foreground: 42 32% 94%;
+    --sidebar-border: 356 38% 24%;
+    --sidebar-ring: 43 92% 54%;
+  }
+
+  /* Default night mode (no theme attribute) */
+  html.dark {
+    --background: 220 20% 8%;
+    --foreground: 40 20% 95%;
+    --card: 220 20% 12%;
+    --card-foreground: 40 20% 95%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 152 55% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 348 72% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 152 55% 45%;
+    --unmatched: 152 40% 15%;
+    --game-bg: 152 55% 18%;
+  }
+
+  /* ==== Game Themes (applied via [data-theme] on <html>) ====
+     Each theme has DAY (default) and NIGHT (.dark) variants for clear contrast. */
+
+  /* ===== CLASSIC WHITE ===== */
+  /* DAY: bright white board, dark numbers */
+  [data-theme="classic-white"] {
+    --background: 0 0% 98%;
+    --foreground: 220 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 220 10% 40%;
+    --border: 40 15% 85%;
+    --input: 40 15% 85%;
+    --primary: 152 55% 38%;
+    --primary-foreground: 0 0% 100%;
+    --game-bg: 0 0% 98%;
+    --called: 42 100% 50%;
+    --called-foreground: 0 0% 0%;
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 25% 12%;
+    --sidebar-primary: 152 55% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 20% 92%;
+    --sidebar-accent-foreground: 220 25% 12%;
+    --sidebar-border: 40 15% 85%;
+    --sidebar-ring: 152 55% 38%;
+  }
+  [data-theme="classic-white"] .bingo-num-uncalled {
+    background-color: hsl(0 0% 92%) !important;
+    color: hsl(0 0% 20%) !important;
+  }
+  [data-theme="classic-white"] .game-board-bg {
+    color: hsl(0 0% 12%);
+  }
+  /* NIGHT: soft gray board, light numbers */
+  html.dark[data-theme="classic-white"] {
+    --background: 220 15% 22%;
+    --foreground: 0 0% 96%;
+    --card: 220 15% 28%;
+    --card-foreground: 0 0% 96%;
+    --popover: 220 15% 28%;
+    --popover-foreground: 0 0% 96%;
+    --muted: 220 12% 32%;
+    --muted-foreground: 0 0% 75%;
+    --border: 220 12% 38%;
+    --input: 220 12% 38%;
+    --primary: 152 60% 55%;
+    --game-bg: 220 15% 22%;
+    --called: 42 100% 60%;
+    --sidebar-background: 220 15% 18%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 152 60% 55%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 12% 32%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 220 12% 38%;
+    --sidebar-ring: 152 60% 55%;
+  }
+  html.dark[data-theme="classic-white"] .bingo-num-uncalled {
+    background-color: hsl(220 12% 32%) !important;
+    color: hsl(0 0% 90%) !important;
+  }
+  html.dark[data-theme="classic-white"] .game-board-bg {
+    color: hsl(0 0% 96%);
+  }
+
+  /* ===== BLACK (default) — premium bingo hall ===== */
+  /* DAY: burgundy operator board */
+  [data-theme="black"] {
+    --background: 356 48% 18%;
+    --foreground: 0 0% 100%;
+    --card: 356 42% 16%;
+    --card-foreground: 0 0% 100%;
+    --popover: 356 42% 16%;
+    --popover-foreground: 0 0% 100%;
+    --muted: 356 32% 24%;
+    --muted-foreground: 0 0% 90%;
+    --border: 356 34% 28%;
+    --input: 356 34% 28%;
+    --primary: 354 72% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 43 92% 54%;
+    --secondary-foreground: 224 28% 9%;
+    --accent: 170 64% 38%;
+    --game-bg: 356 54% 15%;
+    --called: 43 92% 54%;
+    --called-foreground: 0 0% 0%;
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --sidebar-background: 356 54% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 354 72% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 356 36% 22%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 356 34% 28%;
+    --sidebar-ring: 43 92% 54%;
+  }
+  [data-theme="black"] .bingo-num-uncalled {
+    background-color: hsl(356 45% 12%) !important;
+    color: hsl(0 0% 95%) !important;
+  }
+  /* NIGHT: deep velvet hall */
+  html.dark[data-theme="black"] {
+    --background: 226 24% 8%;
+    --foreground: 42 32% 94%;
+    --card: 356 46% 12%;
+    --card-foreground: 42 32% 94%;
+    --popover: 356 46% 12%;
+    --popover-foreground: 42 32% 94%;
+    --muted: 356 36% 18%;
+    --muted-foreground: 42 16% 72%;
+    --border: 356 38% 24%;
+    --input: 356 38% 24%;
+    --primary: 354 72% 45%;
+    --secondary: 43 92% 54%;
+    --secondary-foreground: 224 28% 9%;
+    --accent: 170 64% 40%;
+    --game-bg: 356 58% 10%;
+    --called: 43 92% 54%;
+    --sidebar-background: 226 24% 7%;
+    --sidebar-foreground: 42 32% 94%;
+    --sidebar-primary: 354 72% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 356 36% 18%;
+    --sidebar-accent-foreground: 42 32% 94%;
+    --sidebar-border: 356 38% 24%;
+    --sidebar-ring: 43 92% 54%;
+  }
+  html.dark[data-theme="black"] .bingo-num-uncalled {
+    background-color: hsl(356 46% 10%) !important;
+    color: hsl(42 22% 86%) !important;
+  }
+
+  /* ===== KENO — purple/neon ===== */
+  /* DAY: bright lavender with neon purple accents */
+  [data-theme="keno"] {
+    --background: 270 50% 88%;
+    --foreground: 270 50% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 50% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 50% 15%;
+    --muted: 270 40% 92%;
+    --muted-foreground: 270 30% 35%;
+    --border: 270 35% 80%;
+    --input: 270 35% 80%;
+    --primary: 280 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --game-bg: 270 55% 80%;
+    --called: 320 90% 55%;
+    --called-foreground: 0 0% 100%;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Fredoka', sans-serif;
+    --sidebar-background: 270 50% 22%;
+    --sidebar-foreground: 280 25% 96%;
+    --sidebar-primary: 280 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 45% 32%;
+    --sidebar-accent-foreground: 280 25% 96%;
+    --sidebar-border: 270 35% 42%;
+    --sidebar-ring: 320 90% 55%;
+  }
+  [data-theme="keno"] .bingo-num-uncalled {
+    background-color: hsl(270 45% 78%) !important;
+    color: hsl(270 60% 20%) !important;
+  }
+  /* NIGHT: deep purple with neon */
+  html.dark[data-theme="keno"] {
+    --background: 250 40% 10%;
+    --foreground: 280 25% 95%;
+    --card: 250 40% 14%;
+    --card-foreground: 280 25% 95%;
+    --popover: 250 40% 14%;
+    --popover-foreground: 280 25% 95%;
+    --muted: 250 30% 18%;
+    --muted-foreground: 280 15% 70%;
+    --border: 250 30% 22%;
+    --input: 250 30% 22%;
+    --primary: 280 90% 60%;
+    --game-bg: 250 45% 14%;
+    --called: 280 90% 60%;
+    --called-foreground: 0 0% 100%;
+    --sidebar-background: 250 45% 8%;
+    --sidebar-foreground: 280 25% 95%;
+    --sidebar-primary: 280 90% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 35% 18%;
+    --sidebar-accent-foreground: 280 25% 95%;
+    --sidebar-border: 250 30% 24%;
+    --sidebar-ring: 280 90% 60%;
+  }
+  html.dark[data-theme="keno"] .bingo-num-uncalled {
+    background-color: hsl(250 35% 12%) !important;
+    color: hsl(280 30% 80%) !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .bingo-ball {
+    @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-200;
+  }
+  .bingo-ball-called {
+    @apply bg-primary text-primary-foreground scale-110 shadow-lg;
+  }
+  .bingo-ball-uncalled {
+    @apply bg-muted text-muted-foreground;
+  }
+  .bingo-letter-label {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold shrink-0;
+  }
+  .bingo-num-cell {
+    @apply flex-1 h-10 rounded-md flex items-center justify-center text-sm font-bold transition-all duration-200 cursor-default min-w-[2.2rem];
+  }
+  .bingo-num-called {
+    background-color: hsl(var(--called));
+    color: hsl(var(--called-foreground));
+    @apply shadow-md;
+  }
+  .bingo-num-uncalled {
+    background-color: hsl(var(--unmatched));
+    color: hsl(var(--foreground) / 0.82);
+  }
+  .bingo-cell {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center text-lg font-semibold transition-all duration-300;
+  }
+  .bingo-cell-matched {
+    @apply bg-primary text-primary-foreground shadow-md;
+  }
+  .bingo-cell-unmatched {
+    @apply bg-muted text-foreground;
+  }
+  .bingo-header-b { background-color: hsl(var(--bingo-b)); @apply text-white; }
+  .bingo-header-i { background-color: hsl(var(--bingo-i)); @apply text-white; }
+  .bingo-header-n { background-color: hsl(var(--bingo-n)); @apply text-white; }
+  .bingo-header-g { background-color: hsl(var(--bingo-g)); @apply text-white; }
+  .bingo-header-o { background-color: hsl(var(--bingo-o)); @apply text-white; }
+
+  /* Game page specific */
+  .game-board-bg {
+    background:
+      radial-gradient(circle at top right, hsl(var(--secondary) / 0.16), transparent 28rem),
+      linear-gradient(135deg, hsl(var(--game-bg)), hsl(var(--background)) 72%);
+  }
+  .stats-chip {
+    @apply px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wide;
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    box-shadow: 0 8px 22px hsl(var(--secondary) / 0.18);
+  }
+  .theme-swatch-classic span:nth-child(1) { background-color: hsl(0 0% 100%); }
+  .theme-swatch-classic span:nth-child(2) { background-color: hsl(152 55% 38%); }
+  .theme-swatch-classic span:nth-child(3) { background-color: hsl(42 100% 50%); }
+  .theme-swatch-black span:nth-child(1) { background-color: hsl(356 54% 12%); }
+  .theme-swatch-black span:nth-child(2) { background-color: hsl(354 72% 42%); }
+  .theme-swatch-black span:nth-child(3) { background-color: hsl(43 92% 54%); }
+  .theme-swatch-keno span:nth-child(1) { background-color: hsl(270 50% 22%); }
+  .theme-swatch-keno span:nth-child(2) { background-color: hsl(280 85% 55%); }
+  .theme-swatch-keno span:nth-child(3) { background-color: hsl(320 90% 55%); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
+  50% { box-shadow: 0 0 20px 8px hsl(var(--primary) / 0.2); }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
